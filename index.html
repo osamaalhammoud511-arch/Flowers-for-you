@@ -1,0 +1,838 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Flowers For My Love ♡</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100svh;
+    background: radial-gradient(
+        ellipse at bottom,
+        #30192e 0%,
+        #110d1d 45%,
+        #05050c 100%
+    );
+    color: #ffe4ed;
+    font-family: Georgia, serif;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+}
+
+#intro {
+    position: relative;
+    z-index: 5;
+    padding: 25px;
+    animation: fadeIn 2s ease;
+}
+
+#intro h1 {
+    font-size: clamp(26px, 6vw, 42px);
+    font-weight: normal;
+    line-height: 1.5;
+}
+
+.big-heart {
+    font-size: 85px;
+    color: #ff91bc;
+    text-shadow: 0 0 35px #ff509b;
+    animation: heartbeat 2s infinite;
+}
+
+button {
+    background: #ffffff0d;
+    border: 1px solid #ff9ac2;
+    color: #ffe4ed;
+    padding: 15px 30px;
+    border-radius: 40px;
+    font-family: Georgia, serif;
+    font-size: 17px;
+    cursor: pointer;
+    box-shadow: 0 0 25px #ff6eaa33;
+}
+
+button:active {
+    transform: scale(.96);
+}
+
+#garden {
+    display: none;
+    width: min(100%, 600px);
+    position: relative;
+    z-index: 2;
+    padding: 15px;
+}
+
+body.open #intro {
+    display: none;
+}
+
+body.open #garden {
+    display: block;
+}
+
+svg {
+    width: 100%;
+    max-height: 66svh;
+    overflow: visible;
+}
+
+.stem {
+    stroke-dasharray: 600;
+    stroke-dashoffset: 600;
+    animation: grow 3s ease forwards;
+}
+
+.leaf {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: unfold 2s 1s both;
+}
+
+.lily {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: blossom 3s var(--delay) both;
+}
+
+.petal {
+    transform-origin: 0px 0px;
+    animation: petalOpen 2.5s var(--delay) both;
+}
+
+.flower-glow {
+    filter: drop-shadow(0 0 8px #ff82b455);
+}
+
+.ribbon {
+    animation: fadeIn 2s 4s both;
+}
+
+#message {
+    padding: 5px 15px 25px;
+    opacity: 0;
+    transition: opacity 2s;
+}
+
+#message.visible {
+    opacity: 1;
+}
+
+#message h1 {
+    font-size: clamp(27px, 6vw, 40px);
+    font-weight: normal;
+    color: #ffb6d2;
+    text-shadow: 0 0 20px #ff6ca855;
+}
+
+#loveText {
+    font-size: 17px;
+    line-height: 1.8;
+    white-space: pre-line;
+}
+
+.star {
+    position: fixed;
+    background: #fff1dc;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: twinkle 3s infinite alternate;
+}
+
+.sparkle {
+    position: fixed;
+    color: #ffd5e8;
+    pointer-events: none;
+    text-shadow: 0 0 10px #ff9cc8;
+    animation: sparkle 4s infinite;
+}
+
+.heart {
+    position: fixed;
+    bottom: -40px;
+    color: #ff8fbd;
+    opacity: 0;
+    pointer-events: none;
+    animation: floating 9s linear infinite;
+}
+
+#musicButton {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    z-index: 10;
+    font-size: 13px;
+    padding: 9px 16px;
+    display: none;
+}
+
+body.open #musicButton {
+    display: block;
+}
+
+#replay {
+    margin-top: 20px;
+    font-size: 14px;
+    opacity: 0;
+    transition: opacity 2s;
+}
+
+@keyframes grow {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes unfold {
+    from {
+        transform: scale(0);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes blossom {
+    from {
+        transform: scale(.05) rotate(-12deg);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1) rotate(0);
+        opacity: 1;
+    }
+}
+
+@keyframes petalOpen {
+    from {
+        transform: scale(.15,.35);
+    }
+    to {
+        transform: scale(1);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.13);
+    }
+}
+
+@keyframes twinkle {
+    from {
+        opacity: .15;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes sparkle {
+    0%, 100% {
+        opacity: 0;
+        transform: scale(.3);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+@keyframes floating {
+    10% {
+        opacity: .65;
+    }
+    80% {
+        opacity: .4;
+    }
+    100% {
+        transform: translate(50px,-115vh) rotate(30deg);
+        opacity: 0;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<section id="intro">
+
+    <div class="big-heart">♡</div>
+
+    <h1>
+        I have something<br>
+        special for you...
+    </h1>
+
+    <p style="color:#d8b1c7">
+        A little surprise for my favorite person.
+    </p>
+
+    <button id="startButton">
+        Open your gift ♡
+    </button>
+
+</section>
+
+<main id="garden">
+
+<svg viewBox="0 0 440 450"
+     xmlns="http://www.w3.org/2000/svg">
+
+<defs>
+
+    <linearGradient id="stemColor">
+        <stop stop-color="#234f36"/>
+        <stop offset=".5" stop-color="#77b579"/>
+        <stop offset="1" stop-color="#356b47"/>
+    </linearGradient>
+
+    <linearGradient id="leafColor"
+                    x1="0" y1="0" x2="1" y2="1">
+        <stop stop-color="#90c68a"/>
+        <stop offset=".5" stop-color="#397a50"/>
+        <stop offset="1" stop-color="#153d2a"/>
+    </linearGradient>
+
+    <linearGradient id="pinkPetal"
+                    x1="0" y1="1" x2="0" y2="0">
+
+        <stop offset="0%" stop-color="#fff5df"/>
+        <stop offset="20%" stop-color="#ffd6e5"/>
+        <stop offset="50%" stop-color="#f183b0"/>
+        <stop offset="80%" stop-color="#df4b8c"/>
+        <stop offset="100%" stop-color="#ffc0d8"/>
+
+    </linearGradient>
+
+    <radialGradient id="center">
+        <stop stop-color="#fff7c8"/>
+        <stop offset="1" stop-color="#f3a5b7"/>
+    </radialGradient>
+
+    <linearGradient id="ribbonColor">
+        <stop stop-color="#b83d78"/>
+        <stop offset=".5" stop-color="#ffb5d4"/>
+        <stop offset="1" stop-color="#d65b95"/>
+    </linearGradient>
+
+    <g id="singlePetal">
+
+        <path
+            d="M0 5
+               C-19 -12 -32 -44 -18 -68
+               Q-8 -87 0 -99
+               Q8 -87 18 -68
+               C32 -44 19 -12 0 5Z"
+            fill="url(#pinkPetal)"
+            stroke="#ffc2d8"
+            stroke-width=".8"
+        />
+
+        <path
+            d="M0 0 Q-6 -45 0 -90"
+            fill="none"
+            stroke="#c64d86"
+            stroke-width="1"
+            opacity=".5"
+        />
+
+        <g fill="#a82d69" opacity=".8">
+
+            <ellipse cx="-8" cy="-23" rx="1.5" ry="2"/>
+            <ellipse cx="9" cy="-29" rx="1.6" ry="2"/>
+            <ellipse cx="-12" cy="-36" rx="1.5" ry="2"/>
+            <ellipse cx="5" cy="-42" rx="1.5" ry="2"/>
+            <ellipse cx="-6" cy="-50" rx="1.2" ry="1.8"/>
+            <ellipse cx="13" cy="-47" rx="1.3" ry="1.8"/>
+            <ellipse cx="-14" cy="-17" rx="1.2" ry="1.8"/>
+
+        </g>
+
+    </g>
+
+    <g id="stamen">
+
+        <path
+            d="M0 0 Q-3 -18 3 -32"
+            stroke="#f8e6a3"
+            stroke-width="2"
+            fill="none"
+        />
+
+        <ellipse
+            cx="3"
+            cy="-33"
+            rx="3"
+            ry="7"
+            fill="#c68b38"
+            transform="rotate(15 3 -33)"
+        />
+
+    </g>
+
+</defs>
+
+<g id="stems"></g>
+<g id="leaves"></g>
+<g id="flowers"></g>
+
+<g class="ribbon">
+
+    <path
+        d="M220 366
+           C175 320 147 332 163 360
+           Q181 385 220 366
+           C265 320 293 332 277 360
+           Q259 385 220 366"
+        fill="url(#ribbonColor)"
+    />
+
+    <path
+        d="M214 365 L187 418 L207 407 L225 370
+           L244 419 L254 405 L228 365Z"
+        fill="url(#ribbonColor)"
+    />
+
+    <ellipse
+        cx="220"
+        cy="366"
+        rx="10"
+        ry="9"
+        fill="#ffb6d3"
+    />
+
+</g>
+
+</svg>
+
+<section id="message">
+
+    <h1>For you, my love ♡</h1>
+
+    <div id="loveText"></div>
+
+    <button id="replay"
+            onclick="location.reload()">
+        Watch again ♡
+    </button>
+
+</section>
+
+</main>
+
+<button id="musicButton">
+    ♫ Music on
+</button>
+
+<script>
+
+const NS = "http://www.w3.org/2000/svg";
+
+function svgElement(tag, attributes, parent) {
+
+    const element = document.createElementNS(NS, tag);
+
+    for (const key in attributes) {
+        element.setAttribute(key, attributes[key]);
+    }
+
+    parent.appendChild(element);
+
+    return element;
+}
+
+const stems = document.getElementById("stems");
+const leaves = document.getElementById("leaves");
+const flowers = document.getElementById("flowers");
+
+const positions = [
+
+    [220, 83, .72, 10],
+    [125, 125, .66, -15],
+    [315, 125, .66, 15],
+    [72, 207, .61, -20],
+    [368, 207, .61, 20],
+    [152, 226, .67, -10],
+    [288, 226, .67, 10],
+    [220, 175, .77, 0]
+
+];
+
+positions.forEach(([x,y,size,angle], index) => {
+
+    svgElement("path", {
+
+        d: `M220 395 Q${x} 300 ${x} ${y}`,
+        stroke: "url(#stemColor)",
+        "stroke-width": "5",
+        "stroke-linecap": "round",
+        fill: "none",
+        class: "stem"
+
+    }, stems);
+
+    const outer = svgElement("g", {
+
+        transform:
+            `translate(${x} ${y}) rotate(${angle}) scale(${size})`
+
+    }, flowers);
+
+    const lily = svgElement("g", {
+
+        class: "lily flower-glow"
+
+    }, outer);
+
+    lily.style.setProperty(
+        "--delay",
+        `${1.6 + index * .35}s`
+    );
+
+    for (let p = 0; p < 6; p++) {
+
+        const rotation = svgElement("g", {
+
+            transform: `rotate(${p * 60})`
+
+        }, lily);
+
+        const petal = svgElement("g", {
+
+            class: "petal"
+
+        }, rotation);
+
+        svgElement("use", {
+
+            href: "#singlePetal"
+
+        }, petal);
+    }
+
+    svgElement("circle", {
+
+        r: "12",
+        fill: "url(#center)"
+
+    }, lily);
+
+    for (let s = 0; s < 6; s++) {
+
+        svgElement("use", {
+
+            href: "#stamen",
+            transform: `rotate(${s * 60 + 30})`
+
+        }, lily);
+    }
+
+    svgElement("circle", {
+
+        r: "4",
+        fill: "#fff1bd"
+
+    }, lily);
+
+});
+
+for (let i = 0; i < 12; i++) {
+
+    const side = i % 2 === 0 ? -1 : 1;
+    const x = 220 + side * (i % 4) * 12;
+    const y = 265 + (i % 5) * 22;
+
+    svgElement("path", {
+
+        d: `M${x} ${y}
+            Q${x + side * 48} ${y - 85}
+            ${x + side * 105} ${y - 65}
+            Q${x + side * 72} ${y - 10}
+            ${x} ${y}Z`,
+
+        fill: "url(#leafColor)",
+        class: "leaf"
+
+    }, leaves);
+
+    svgElement("path", {
+
+        d: `M${x} ${y}
+            Q${x + side * 45} ${y - 45}
+            ${x + side * 100} ${y - 62}`,
+
+        stroke: "#9bc58b",
+        "stroke-width": ".8",
+        fill: "none",
+        opacity: ".5",
+        class: "leaf"
+
+    }, leaves);
+
+}
+
+for (let i = 0; i < 100; i++) {
+
+    const star = document.createElement("span");
+
+    star.className = "star";
+
+    const size = Math.random() * 2.5 + .5;
+
+    star.style.cssText = `
+        left:${Math.random() * 100}%;
+        top:${Math.random() * 100}%;
+        width:${size}px;
+        height:${size}px;
+        animation-delay:${Math.random() * 5}s;
+    `;
+
+    document.body.appendChild(star);
+
+}
+
+function createMagic() {
+
+    for (let i = 0; i < 25; i++) {
+
+        const heart = document.createElement("span");
+
+        heart.className = "heart";
+        heart.textContent = "♡";
+
+        heart.style.cssText = `
+            left:${Math.random() * 100}%;
+            font-size:${12 + Math.random() * 25}px;
+            animation-delay:${Math.random() * 9}s;
+        `;
+
+        document.body.appendChild(heart);
+
+    }
+
+    for (let i = 0; i < 35; i++) {
+
+        const sparkle = document.createElement("span");
+
+        sparkle.className = "sparkle";
+        sparkle.textContent = "✦";
+
+        sparkle.style.cssText = `
+            left:${Math.random() * 100}%;
+            top:${Math.random() * 75}%;
+            font-size:${5 + Math.random() * 12}px;
+            animation-delay:${Math.random() * 6}s;
+        `;
+
+        document.body.appendChild(sparkle);
+
+    }
+
+}
+
+let audioContext;
+let musicTimer;
+let musicPlaying = false;
+
+const melody = [
+
+    60, 64, 67, 72,
+    69, 67, 64, 62,
+    57, 60, 64, 69,
+    67, 64, 60, 59,
+    53, 57, 60, 65,
+    64, 60, 57, 55,
+    55, 59, 62, 67,
+    65, 62, 59, 60
+
+];
+
+function playNote(midi) {
+
+    const now = audioContext.currentTime;
+
+    const oscillator = audioContext.createOscillator();
+    const volume = audioContext.createGain();
+
+    oscillator.type = "sine";
+
+    oscillator.frequency.value =
+        440 * Math.pow(2, (midi - 69) / 12);
+
+    volume.gain.setValueAtTime(.001, now);
+
+    volume.gain.exponentialRampToValueAtTime(
+        .075, now + .04
+    );
+
+    volume.gain.exponentialRampToValueAtTime(
+        .001, now + 1.7
+    );
+
+    oscillator.connect(volume);
+    volume.connect(audioContext.destination);
+
+    oscillator.start(now);
+    oscillator.stop(now + 1.8);
+
+}
+
+function startMusic() {
+
+    audioContext = audioContext || new (
+        window.AudioContext ||
+        window.webkitAudioContext
+    )();
+
+    audioContext.resume();
+
+    let noteIndex = 0;
+
+    playNote(melody[noteIndex++]);
+
+    musicTimer = setInterval(() => {
+
+        playNote(
+            melody[noteIndex++ % melody.length]
+        );
+
+    }, 550);
+
+    musicPlaying = true;
+
+}
+
+const loveMessage = `These flowers are for you,
+because you deserve all the beautiful things in this world.
+
+Even when we are far away from each other,
+you are always close to my heart.
+
+If I could, I would give you a garden
+filled with your favorite flowers.
+
+Until I can give them to you in person,
+let these flowers remind you
+how much you mean to me.
+
+You are my favorite person,
+my sweetest thought,
+and my most beautiful feeling.
+
+I love you, always. ♡`;
+
+function showMessage() {
+
+    const message = document.getElementById("message");
+    const text = document.getElementById("loveText");
+
+    message.classList.add("visible");
+
+    const characters = Array.from(loveMessage);
+
+    let index = 0;
+
+    function type() {
+
+        if (index < characters.length) {
+
+            text.textContent += characters[index++];
+
+            setTimeout(type, 38);
+
+        } else {
+
+            document.getElementById("replay")
+                .style.opacity = "1";
+
+        }
+
+    }
+
+    type();
+
+}
+
+document.getElementById("startButton").onclick = () => {
+
+    document.body.classList.add("open");
+
+    createMagic();
+
+    try {
+
+        startMusic();
+
+    } catch (error) {
+
+        document.getElementById("musicButton")
+            .textContent = "Music unavailable";
+
+    }
+
+    setTimeout(showMessage, 7500);
+
+};
+
+document.getElementById("musicButton").onclick = function() {
+
+    if (musicPlaying) {
+
+        clearInterval(musicTimer);
+
+        audioContext.suspend();
+
+        musicPlaying = false;
+
+        this.textContent = "♫ Music off";
+
+    } else {
+
+        try {
+
+            startMusic();
+
+            this.textContent = "♫ Music on";
+
+        } catch (error) {
+
+            this.textContent = "Music unavailable";
+
+        }
+
+    }
+
+};
+
+</script>
+
+</body>
+</html>
